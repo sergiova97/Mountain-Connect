@@ -1,0 +1,7 @@
+@import "variables"; // primero para sobreescribir antes de Bootstrap
+
+@import "bootstrap/scss/bootstrap";
+
+@import "base";
+@import "layout";
+@import "components";

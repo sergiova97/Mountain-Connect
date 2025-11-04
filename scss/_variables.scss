@@ -1,0 +1,31 @@
+// Colores corporativos
+$primary-color: #0b5d1e;   // Verde montaña
+$secondary-color: #79b791; // Verde claro
+$accent-color: #ad8406;    // Amarillo cálido
+$dark-color: #1b1b1b;
+$light-color: #f8f9fa;
+
+// Escala de grises
+$gray-100: #f8f9fa;
+$gray-200: #e9ecef;
+$gray-300: #dee2e6;
+$gray-600: #6c757d;
+$gray-900: #212529;
+
+// Tipografía
+$font-family-base: 'Poppins', 'Segoe UI', sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.5;
+
+// Bootstrap overrides
+$primary: $primary-color;
+$secondary: $secondary-color;
+$success: #198754;
+$danger: #dc3545;
+$warning: #ffc107;
+$info: #0dcaf0;
+$light: $light-color;
+$dark: $dark-color;
+
+// Espaciado global
+$section-padding: 4rem 0;
