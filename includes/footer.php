@@ -4,7 +4,7 @@
             &copy; <?php echo date('Y'); ?> <strong>Mountain Connect</strong>. Todos los derechos reservados.
         </p>
         <small class="text-muted">
-            Desarrollado en PHP &amp; Bootstrap.
+            Sergio Villanueva Agreda. Desarrollado en PHP &amp; Bootstrap.
         </small>
         </div>
     </footer>
