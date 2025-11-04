@@ -18,7 +18,7 @@
     crossorigin="anonymous" 
     referrerpolicy="no-referrer" />
 
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
 
   <link rel="icon" type="image/png" href="/assets/images/logo.png">
 </head>
