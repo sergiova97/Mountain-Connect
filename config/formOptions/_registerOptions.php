@@ -1,18 +1,19 @@
 <?php
-    $expLevels = [
+return [
+    'expLevels' => [
         "Principiante",
         "Intermedio",
         "Avanzado",
         "Experto"
-    ];
+    ],
 
-    $specialties = [
+    'specialties' => [
         "Rutas",
         "Vías ferratas",
         "Escalada"
-    ];
+    ],
 
-    $provinces = [
+    'provinces' => [
         "Álava", "Albacete", "Alicante", "Almería", "Asturias", "Ávila",
         "Badajoz", "Barcelona", "Burgos", "Cáceres", "Cádiz", "Cantabria",
         "Castellón", "Ciudad Real", "Córdoba", "Cuenca", "Gerona", "Granada",
@@ -22,5 +23,6 @@
         "Pontevedra", "Salamanca", "Santa Cruz de Tenerife", "Segovia", "Sevilla",
         "Soria", "Tarragona", "Teruel", "Toledo", "Valencia", "Valladolid",
         "Vizcaya", "Zamora", "Zaragoza"
-    ];
+    ]
+];
 ?>
