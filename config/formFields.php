@@ -9,5 +9,9 @@ return [
         'specialty',
         'province'
     ],
+    'login' => [
+        'username',
+        'password'
+    ]
 ];
 ?>

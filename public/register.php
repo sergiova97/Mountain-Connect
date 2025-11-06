@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/../includes/functions.php";
+include_once __DIR__ . "/../includes/header.php";
 $errors = [];
 
 $formFields = require __DIR__ . "/../config/formFields.php";
@@ -15,6 +16,7 @@ $provinces = $formOptions['register']['provinces'];
  * 
  * Note: for security reasons, existing email is only checked if there are no other errors.
  * @param array $entry User input data
+ * @param array $requiredFields Required form fields
  * @return array $errors Error messages. Empty if no empty field
  */
 function validateEntry(array $entry, array $requiredFields): array {
@@ -22,6 +24,7 @@ function validateEntry(array $entry, array $requiredFields): array {
     $errors = validateForm($entry, $requiredFields);
 
     if (empty($errors)) {
+        $username = $entry['username'];
         $email = $entry['email'];
         $password = $entry['password'];
         $confirmPassword = $entry['confirmPassword'];
@@ -39,12 +42,21 @@ function validateEntry(array $entry, array $requiredFields): array {
             $errors['confirmPassword'] = "Las contraseñas no coinciden";
         }
 
+        if (empty($errors) && isset($_SESSION['users'][$username])) {
+            $errors['username'] = "Ya existe una cuenta con ese nombre de usuario";
+        }
+
         if (empty($errors) && isset($_SESSION['users'][$email])) {
-            $errors['email'] = "Ya existe un usuario con ese email";
+            $errors['email'] = "Ya existe una cuenta con ese email";
         }
     }
 
     return $errors;
+}
+
+if (!empty($_SESSION['user'])) {
+    header('Location: index.php');
+    exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -64,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'province'   => $_POST['province'],
         ];
 
+        //TODO: username as key instead of email
         $_SESSION['users'][$user['email']] = $user;
         $_SESSION['user'] = $user;
         
@@ -72,12 +85,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include_once __DIR__ . "/../includes/header.php";
 ?>
 
-<main class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
         <h2 class="text-center mb-4">Registro de usuario</h2>
 
         <form action="register.php" method="post" class="p-4 border rounded bg-light shadow-sm">
@@ -201,14 +212,13 @@ include_once __DIR__ . "/../includes/header.php";
             </div>
 
             <div class="d-grid">
-            <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-user-plus me-2"></i>Registrarse
-            </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-user-plus me-2"></i>Registrarse
+                </button>
             </div>
         </form>
-        </div>
     </div>
-</main>
+</div>
 
 <?php
 include_once __DIR__ . "/../includes/footer.php"

@@ -1,3 +1,4 @@
+    </main>
     <footer class="py-4 mt-5 border-top">
         <div class="container text-center">
         <p class="mb-1">
