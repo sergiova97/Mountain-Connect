@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . "/../includes/functions.php";
-session_start();
 $errors = [];
 
 $formFields = require __DIR__ . "/../config/formFields.php";
@@ -10,10 +9,6 @@ $formOptions = require __DIR__ . "/../config/formOptions.php";
 $expLevels = $formOptions['register']['expLevels'];
 $specialties = $formOptions['register']['specialties'];
 $provinces = $formOptions['register']['provinces'];
-
-if (empty($_SESSION['token'])) {
-    $_SESSION['token'] = bin2hex(random_bytes(32));
-}
 
 /**
  * Validates a user entry form and fills an array of error messages if validation fails.
