@@ -46,7 +46,10 @@ function validateEntry(array $entry, array $requiredFields): array {
             $errors['username'] = "Ya existe una cuenta con ese nombre de usuario";
         }
 
-        if (empty($errors) && isset($_SESSION['users'][$email])) {
+        $users = $_SESSION['users'] ?? [];
+        $matches = array_filter($users, fn($u) => $u['email'] == $email);
+        
+        if (empty($errors) && !empty($matches)) {
             $errors['email'] = "Ya existe una cuenta con ese email";
         }
     }
@@ -76,8 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'province'   => $_POST['province'],
         ];
 
-        //TODO: username as key instead of email
-        $_SESSION['users'][$user['email']] = $user;
+        $_SESSION['users'][$user['username']] = $user;
         $_SESSION['user'] = $user;
         
         header('Location: index.php');
