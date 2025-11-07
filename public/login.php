@@ -41,7 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$errors, $user] = validateEntry($_POST, $requiredFields);
     
     if (empty($errors)) {
-        $_SESSION['user'] = $user;
+        $_SESSION['user'] = [
+            'user_id' => $user['user_id'],
+            'username' => $user['username']
+        ];
         
         header('Location: index.php');
         exit();
@@ -86,8 +89,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="d-grid">
                 <button type="submit" class="btn btn-primary">
-                    <i class="fa-solid fa-user-plus me-2"></i>Registrarse
+                    <i class="fa-solid fa-user me-2"></i>Iniciar sesión
                 </button>
+                <a href="register.php" class="text-center mt-3 text-decoration-none d-block">
+                    ¿No tienes cuenta? <span class="fw-semibold">Regístrate</span>
+                </a>
             </div>
         </form>
     </div>
