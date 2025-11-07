@@ -12,6 +12,13 @@ return [
     'login' => [
         'username',
         'password'
+    ],
+    'editProfile' => [
+        'username',
+        'email',
+        'level',
+        'specialty',
+        'province'
     ]
 ];
 ?>

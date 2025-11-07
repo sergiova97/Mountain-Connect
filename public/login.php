@@ -22,8 +22,8 @@ function validateEntry(array $entry, array $requiredFields): array {
         $username = $entry['username'];
         $password = $entry['password'];
 
-        $user = getUser($username, $password);
-
+        $user = isValidUser($username, $password);
+        
         if (!$user) {
             $errors['username'] = "Usuario/Contraseña no válido";
             $errors['password'] = "Usuario/Contraseña no válido";
@@ -41,10 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$errors, $user] = validateEntry($_POST, $requiredFields);
     
     if (empty($errors)) {
-        $_SESSION['user'] = [
-            'user_id' => $user['user_id'],
-            'username' => $user['username']
-        ];
+        $_SESSION['user'] = $user;
         
         header('Location: index.php');
         exit();
