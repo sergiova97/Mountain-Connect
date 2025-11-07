@@ -11,7 +11,7 @@ include_once "_head.php";
       </a>
 
       <div class="d-flex align-items-center">
-        <?php if (!empty($_SESSION['user'])): ?>
+        <?php if (!empty($_SESSION['user'])) { ?>
           <a href="/profile.php" class="me-3 text-decoration-none text-dark fw-medium">
             <i class="fa-solid fa-user me-1"></i>
             <?= htmlspecialchars($_SESSION['user']['username']) ?>
@@ -19,12 +19,36 @@ include_once "_head.php";
           <a href="/logout.php" class="btn btn-outline-danger btn-sm">
             <i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar sesión
           </a>
-        <?php else: ?>
+        <?php } else { ?>
           <a href="/login.php" class="btn btn-outline-secondary btn-sm">
-            <i class="fa-solid fa-user-lock me-1"></i> Iniciar sesión
+            <i class="fa-solid fa-user-lock me-1"></i> Acceso de usuarios
           </a>
-        <?php endif; ?>
+        <?php } ?>
       </div>
     </div>
+
+    <?php if (isset($_SESSION['user'])) { ?>
+      <nav class="navbar navbar-expand bg-light border-top shadow-sm mt-2">
+        <div class="container justify-content-center">
+          <ul class="navbar-nav d-flex flex-row gap-5">
+            <li class="nav-item">
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/rutas.php">
+                <i class="fa-solid fa-route me-2 text-primary"></i> Rutas
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/ferratas.php">
+                <i class="fa-solid fa-person-hiking me-2 text-success"></i> Vías Ferratas
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/escalada.php">
+                <i class="fa-solid fa-mountain me-2 text-danger"></i> Escalada
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    <?php } ?>
   </header>
   <main class="container py-5">
