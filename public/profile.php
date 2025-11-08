@@ -87,6 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = getUserByID($_SESSION['user']['userID']);
     }
 }
+// TODO: hacer dos partes, una que muestre las actividades creadas, otra que muestre los datos de perfil y ahí el botón para editar perfil
 ?>
 
 <div class="container my-5">
