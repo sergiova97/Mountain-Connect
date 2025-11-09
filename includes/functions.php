@@ -6,11 +6,15 @@
  * @param array $fields Form fields to validate
  * @return array $errors Error messages. Empty if no empty field
  */
-function validateForm(array $entry, array $fields): array {
+function validateForm(array $entry, array $fields): array { // TODO: añádir al array el valor, para no mostrar el id en inglés
     $errors = [];
 
     foreach ($fields as $field) {
-        if (!isset($entry[$field]) || trim($entry[$field]) === '') {
+
+        if (!isset($entry[$field]) || (
+            (is_array($entry[$field]) && empty($entry[$field])) ||
+            (!is_array($entry[$field]) && trim($entry[$field]) === '')
+        )) {
             $errors[$field] = "El campo {$field} es obligatorio";
         }
     }

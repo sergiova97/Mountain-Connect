@@ -19,6 +19,18 @@ return [
         'level',
         'specialty',
         'province'
+    ],
+    'routeCreate' => [
+        'name',
+        'difficulty',
+        'distance',
+        'slope',
+        'time',
+        'province',
+        'season',
+        'description',
+        'technicalLevel',
+        'physicalLevel'
     ]
 ];
 ?>
