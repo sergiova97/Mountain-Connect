@@ -99,5 +99,5 @@ $totalClimbs = isset($_SESSION['climbs']) ? count($_SESSION['climbs']) : 0;
 </div>
 
 <?php
-include_once __DIR__ . "/../includes/footer.php"
+include_once __DIR__ . "/../includes/footer.php";
 ?>

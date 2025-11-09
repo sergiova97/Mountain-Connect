@@ -1,8 +1,20 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 session_start();
 
 if (empty($_SESSION['token'])) {
     $_SESSION['token'] = bin2hex(random_bytes(32));
+}
+
+//TODO: para todas las variables guardads en SESSION
+if (!isset($_SESSION['users'])) {
+    $_SESSION['users'] = [];
+}
+
+if (!isset($_SESSION['routes'])) {
+    $_SESSION['routes'] = [];
 }
 
 ?>
@@ -20,7 +32,7 @@ if (empty($_SESSION['token'])) {
     crossorigin="anonymous" 
     referrerpolicy="no-referrer" />
 
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css"> <?php //TODO: revisarlo, porque no me cuadra ?>
 
   <link rel="icon" type="image/png" href="/assets/images/logo.png">
 </head>

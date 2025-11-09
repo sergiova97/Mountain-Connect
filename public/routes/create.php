@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/../../includes/functions.php";
+require_once __DIR__ . "/../../includes/functionsRoutes.php";
 require_once __DIR__ . "/../../includes/auth_check.php";
 include_once __DIR__ . "/../../includes/header.php";
 $errors = [];
@@ -85,7 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         $route = [
-            'routeID'           => isset($_SESSION['routes']) ? count($_SESSION['routes']) : 0,
             'userID'            => $user['userID'],
             'name'              => $_POST['name'],
             'difficulty'        => $_POST['difficulty'],
@@ -100,9 +100,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'photos'            => $photoUploads
         ];
 
-        $_SESSION['routes'][] = $route;
+        $routeID = saveRoute($route);
         
-        header('Location: view.php?routeID=' . urlencode($route['routeID']));
+        header('Location: view.php?routeID=' . urlencode($routeID));
         exit();
     }
 }
