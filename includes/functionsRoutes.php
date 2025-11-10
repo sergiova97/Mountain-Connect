@@ -1,6 +1,4 @@
 <?php
-
-
 function saveRoute(array $route): int {
     $routeID = count($_SESSION['routes']);
     $route['routeID'] = $routeID;
@@ -30,5 +28,26 @@ function getRouteDataByID(int $id): ?array {
     }
     
     return $route;
+}
+
+function getAllRoutesData(): ?array {
+    $formOptions = require __DIR__ . "/../config/formOptions.php";
+    $difficulties = $formOptions['routes']['difficulty'];
+    $provinces = $formOptions['common']['provinces'];
+
+    $routes = getAllRoutes();
+    $routesData = [];
+
+    foreach ($routes as $route) {
+        $route['difficultyLabel'] = $difficulties[$route['difficulty']] ?? 'Desconocida';
+        $route['provinceLabel']   = $provinces[$route['province']] ?? 'Desconocida';
+        $routesData[] = $route;
+    }
+
+    return $routesData;
+}
+
+function deleteRouteByID(int $id): void {
+    unset($_SESSION['routes'][$id]);
 }
 ?>

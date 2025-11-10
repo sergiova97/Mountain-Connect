@@ -4,6 +4,8 @@ require_once __DIR__ . "/../../includes/functionsRoutes.php";
 include_once __DIR__ . "/../../includes/header.php";
 
 $route = getRouteDataByID($_GET['routeID']);
+
+$user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 ?>
 
 <div class="container my-5">
@@ -16,6 +18,12 @@ $route = getRouteDataByID($_GET['routeID']);
       <span class="position-absolute top-0 start-0 m-3 badge bg-primary fs-6">
         <?= htmlspecialchars(ucfirst($route['difficultyLabel'])) ?>
       </span>
+      <?php if ($user['userID'] == $route['userID']) {?>
+        <div class="position-absolute top-0 end-0 m-3">
+          <a class="btn btn-warning">Editar</a>
+          <a href="delete.php?routeID=<?= $route['routeID'] ?>" class="btn btn-danger">Eliminar</a>
+        </div>
+      <?php } ?>
     </div>
 
     <div class="card-body p-4">
@@ -100,5 +108,5 @@ $route = getRouteDataByID($_GET['routeID']);
 </div>
 
 <?php
-include_once __DIR__ . "/../includes/footer.php";
+include_once __DIR__ . "/../../includes/footer.php";
 ?>
