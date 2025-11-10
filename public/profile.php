@@ -10,7 +10,7 @@ $requiredFields = $formFields['editProfile'];
 $formOptions = require __DIR__ . "/../config/formOptions.php";
 $expLevels = $formOptions['register']['expLevels'];
 $specialties = $formOptions['register']['specialties'];
-$provinces = $formOptions['register']['provinces'];
+$provinces = $formOptions['common']['provinces'];
 
 /**
  * Validates a user entry form and fills an array of error messages if validation fails.

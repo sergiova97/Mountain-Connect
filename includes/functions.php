@@ -42,4 +42,12 @@ function isValidEmail(string $email): bool {
 function stringMatch(string $str1, string $str2): bool {
     return trim($str1) == trim($str2);
 }
+
+function getUploadDir(): string {
+    return BASE_URL . '/uploads/';
+}
+
+function getUploadUrl(string $filename): string {
+    return BASE_URL . '/uploads/' . $filename;
+}
 ?>

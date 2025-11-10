@@ -4,11 +4,12 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 session_start();
 
+require_once __DIR__ . "/../config/constants.php";
+
 if (empty($_SESSION['token'])) {
     $_SESSION['token'] = bin2hex(random_bytes(32));
 }
 
-//TODO: para todas las variables guardads en SESSION
 if (!isset($_SESSION['users'])) {
     $_SESSION['users'] = [];
 }
@@ -16,8 +17,9 @@ if (!isset($_SESSION['users'])) {
 if (!isset($_SESSION['routes'])) {
     $_SESSION['routes'] = [];
 }
-
+//TODO: ajustar todas las rutas para poderse ver desde localhost como desde el host 
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -32,7 +34,7 @@ if (!isset($_SESSION['routes'])) {
     crossorigin="anonymous" 
     referrerpolicy="no-referrer" />
 
-  <link rel="stylesheet" href="/assets/css/styles.css"> <?php //TODO: revisarlo, porque no me cuadra ?>
+  <link rel="stylesheet" href="<?= BASE_URL ?>/../assets/css/styles.css">
 
-  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="icon" type="image/png" href="<?= BASE_URL ?>/../assets/images/logo.png">
 </head>

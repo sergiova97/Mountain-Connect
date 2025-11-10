@@ -5,8 +5,8 @@ include_once "_head.php";
 <body>
   <header class="py-3 mb-4 border-bottom">
     <div class="container d-flex flex-wrap justify-content-between align-items-center">
-      <a href="/index.php" class="d-flex align-items-center mb-2 mb-lg-0 text-decoration-none">
-        <img src="/assets/images/logo.png" alt="Logo MountainConnect" width="40" height="40" class="rounded">
+      <a href="<?= BASE_URL ?>/index.php" class="d-flex align-items-center mb-2 mb-lg-0 text-decoration-none">
+        <img src="<?= BASE_URL ?>/../assets/images/logo.png" alt="Logo MountainConnect" width="40" height="40" class="rounded">
         <span class="fs-4 fw-semibold">Mountain Connect</span>
       </a>
 
@@ -32,7 +32,7 @@ include_once "_head.php";
         <div class="container justify-content-center">
           <ul class="navbar-nav d-flex flex-row gap-5">
             <li class="nav-item">
-              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/rutas.php">
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/routes/list.php">
                 <i class="fa-solid fa-route me-2 text-primary"></i> Rutas
               </a>
             </li>
