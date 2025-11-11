@@ -1,5 +1,7 @@
 <?php
 include_once "_head.php";
+
+$user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 ?>
 
 <body>
@@ -27,28 +29,52 @@ include_once "_head.php";
       </div>
     </div>
 
-    <?php if (isset($_SESSION['user'])) { ?>
-      <nav class="navbar navbar-expand bg-light border-top shadow-sm mt-2">
-        <div class="container justify-content-center">
-          <ul class="navbar-nav d-flex flex-row gap-5">
+    <nav class="navbar navbar-expand bg-light border-top shadow-sm mt-2">
+      <div class="container justify-content-center">
+        <ul class="navbar-nav d-flex flex-row gap-5">
+          <li class="nav-item">
+            <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/routes/list.php">
+              <i class="fa-solid fa-route me-2 text-primary"></i> Rutas
+            </a>
+          </li>
+
+          <?php if ($user) { ?>
             <li class="nav-item">
-              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/routes/list.php">
-                <i class="fa-solid fa-route me-2 text-primary"></i> Rutas
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/routes/list.php?userID=<?= $user['userID'] ?>">
+                <i class="fa-solid fa-user me-2 text-primary"></i> Mis Rutas
               </a>
             </li>
+          <?php } ?>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/ferratas.php">
+              <i class="fa-solid fa-person-hiking me-2 text-success"></i> Vías Ferratas
+            </a>
+          </li>
+
+          <?php if ($user) { ?>
             <li class="nav-item">
-              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/ferratas.php">
-                <i class="fa-solid fa-person-hiking me-2 text-success"></i> Vías Ferratas
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/ferratas/list.php?userID=<?= $user['userID'] ?>">
+                <i class="fa-solid fa-user me-2 text-success"></i> Mis Ferratas
               </a>
             </li>
+          <?php } ?>
+          
+          <li class="nav-item">
+            <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/escalada.php">
+              <i class="fa-solid fa-mountain me-2 text-danger"></i> Escalada
+            </a>
+          </li>
+
+          <?php if ($user) { ?>
             <li class="nav-item">
-              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/escalada.php">
-                <i class="fa-solid fa-mountain me-2 text-danger"></i> Escalada
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/climbings/list.php?userID=<?= $user['userID'] ?>">
+                <i class="fa-solid fa-user me-2 text-danger"></i> Mis Escaladas
               </a>
             </li>
-          </ul>
-        </div>
-      </nav>
-    <?php } ?>
+          <?php } ?>
+        </ul>
+      </div>
+    </nav>
   </header>
   <main class="container py-5">
