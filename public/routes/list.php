@@ -2,16 +2,37 @@
 require_once __DIR__ . "/../../includes/functionsRoutes.php";
 include_once __DIR__ . "/../../includes/header.php";
 
-$routes = getAllRoutesData();
+$user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
+$userRoutes = isset($_GET['userID']) ? $_GET['userID'] : null;
+$ownRoutes = $userRoutes == $user['userID'];
+
+if ($ownRoutes) {
+  $routes = getRoutesByUserID($userRoutes);
+} else {
+  $routes = getAllRoutesData();
+}
+
 ?>
 
 <div class="container my-5">
-  <h2 class="mb-4 text-center fw-bold text-primary">
-    Todas las rutas
-  </h2>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-4 text-center fw-bold text-primary">
+      <?php if ($ownRoutes) { ?>
+        Mis rutas
+      <?php } else { ?>
+        Todas las rutas
+      <?php } ?>
+    </h2>
+
+    <?php if (!empty($_SESSION['user'])) { ?>
+      <a href="<?= BASE_URL ?>/routes/create.php" class="btn btn-success">
+        <i class="fa-solid fa-plus"></i> Crear ruta
+      </a>
+    <?php } ?>
+  </div>
 
   <div class="row g-4">
-    <?php foreach ($routes as $route): ?>
+    <?php foreach ($routes as $route) { ?>
       <div class="col-md-4">
         <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
           
@@ -37,7 +58,7 @@ $routes = getAllRoutesData();
           </div>
         </div>
       </div>
-    <?php endforeach; ?>
+    <?php } ?>
   </div>
 </div>
 
