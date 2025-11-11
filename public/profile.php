@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../includes/functions.php";
-require_once __DIR__ . "/../includes/auth_check.php";
+require_once __DIR__ . "/../includes/functionsUsers.php";
+require_once __DIR__ . "/../includes/functionsRoutes.php";
 include_once __DIR__ . "/../includes/header.php";
 $errors = [];
 
@@ -57,9 +58,19 @@ if (empty($_SESSION['user'])) {
     exit();
 }
 
-$user = getUserByID($_SESSION['user']['userID']);
+$viewUserID = $_GET['userID'] ?? $_SESSION['user']['userID'] ?? null;
+$user = getUserDataByID($viewUserID);
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (!$user) {
+    header('Location: index.php');
+    exit();
+}
+
+$isOwnProfile = ($user['userID'] === $_SESSION['user']['userID']);
+$isEditMode = isset($_GET['edit']) && $_GET['edit'] == 1 && $isOwnProfile;
+$routesUser = getRoutesByUserID($user['userID']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $isEditMode) {
     if (!hash_equals($_SESSION['token'], $_POST['token'] ?? '')) {
         die("Error de seguridad");
     }
@@ -84,128 +95,186 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'username' => $newUser['username']
         ];
 
-        $user = getUserByID($_SESSION['user']['userID']);
+        header("Location: profile.php?success=1");
+        exit();
     }
 }
-// TODO: hacer dos partes, una que muestre las actividades creadas, otra que muestre los datos de perfil y ahí el botón para editar perfil
 ?>
 
 <div class="container my-5">
-    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($errors)): ?>
-        <div class="alert alert-success text-center" role="alert">
-            Datos modificados correctamente
-        </div>
-    <?php endif; ?>
+    <?php if ($isEditMode) { ?>
+        <form method="post" class="border p-4 rounded bg-light">
+            <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
 
-    <form method="post" class="border p-4 rounded bg-light">
-        <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
+            <div class="mb-3">
+                <label for="username" class="form-label">Nombre de usuario</label>
+                <?php if (!empty($errors['username'])) { ?>
+                    <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['username']); ?></span>
+                <?php } ?>
+                <input 
+                    type="text" 
+                    name="username"
+                    id="username" 
+                    class="form-control <?php echo !empty($errors['username']) ? 'is-invalid' : ''; ?>" 
+                    value="<?= htmlspecialchars($user['username']) ?>">
+            </div>
 
-        <div class="mb-3">
-            <label for="username" class="form-label">Nombre de usuario</label>
-            <?php if (!empty($errors['username'])): ?>
-                <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['username']); ?></span>
-            <?php endif; ?>
-            <input 
-                type="text" 
-                name="username"
-                id="username" 
-                class="form-control <?php echo !empty($errors['username']) ? 'is-invalid' : ''; ?>" 
-                value="<?= htmlspecialchars($user['username']) ?>">
-        </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <?php if (!empty($errors['email'])) { ?>
+                    <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['email']); ?></span>
+                <?php } ?>
+                <input type="email" 
+                    name="email" 
+                    id="email" 
+                    class="form-control <?php echo !empty($errors['email']) ? 'is-invalid' : ''; ?>"
+                    value="<?= htmlspecialchars($user['email'] ?? '') ?>">
+            </div>
 
-        <div class="mb-3">
-            <label for="email" class="form-label">Correo electrónico</label>
-            <?php if (!empty($errors['email'])): ?>
-                <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['email']); ?></span>
-            <?php endif; ?>
-            <input type="email" 
-                name="email" 
-                id="email" 
-                class="form-control <?php echo !empty($errors['password']) ? 'is-invalid' : ''; ?>"
-                value="<?= htmlspecialchars($user['email'] ?? '') ?>">
-        </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Nueva contraseña</label>
+                <?php if (!empty($errors['password'])) { ?>
+                    <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['password']); ?></span>
+                <?php } ?>
+                <input 
+                    type="password" 
+                    name="password" 
+                    id="password" 
+                    class="form-control <?php echo !empty($errors['password']) ? 'is-invalid' : ''; ?>"
+                    placeholder="Déjalo en blanco si no quieres cambiarla">
+            </div>
 
-        <div class="mb-3">
-            <label for="password" class="form-label">Nueva contraseña</label>
-            <?php if (!empty($errors['password'])): ?>
-                <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['password']); ?></span>
-            <?php endif; ?>
-            <input 
-                type="password" 
-                name="password" 
-                id="password" 
-                class="form-control <?php echo !empty($errors['password']) ? 'is-invalid' : ''; ?>"
-                placeholder="Déjalo en blanco si no quieres cambiarla">
-        </div>
+            <div class="mb-3">
+                <label for="level" class="form-label">Nivel de experiencia</label>
+                <?php if (!empty($errors['level'])) { ?>
+                    <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['level']); ?></span>
+                <?php } ?>
+                <select 
+                    class="form-select <?php echo !empty($errors['level']) ? 'is-invalid' : ''; ?>" 
+                    id="level" 
+                    name="level" 
+                    required>
+                    <option value="">Selecciona tu nivel</option>
+                    <?php foreach ($expLevels as $i => $level) { ?>
+                    <option 
+                        value="<?= $i ?>" 
+                        <?= ($user['level'] == $i) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($level) ?>
+                    </option>
+                    <?php } ?>
+                </select>
+            </div>
 
-        <div class="mb-3">
-            <label for="level" class="form-label">Nivel de experiencia</label>
-            <?php if (!empty($errors['level'])): ?>
-                <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['level']); ?></span>
-            <?php endif; ?>
-            <select 
-                class="form-select <?php echo !empty($errors['level']) ? 'is-invalid' : ''; ?>" 
-                id="level" 
-                name="level" 
-                required>
-                <option value="">Selecciona tu nivel</option>
-                <?php foreach ($expLevels as $i => $level): ?>
-                <option 
-                    value="<?= $i ?>" 
-                    <?= ($user['level'] == $i) ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($level) ?>
-                </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
+            <div class="mb-3">
+                <label for="specialty" class="form-label">Especialidad</label>
+                <?php if (!empty($errors['specialty'])) { ?>
+                    <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['specialty']); ?></span>
+                <?php } ?>
+                <select 
+                    class="form-select <?php echo !empty($errors['specialty']) ? 'is-invalid' : ''; ?>" 
+                    id="specialty" 
+                    name="specialty" 
+                    required>
+                    <option value="">Selecciona una especialidad</option>
+                    <?php foreach ($specialties as $i => $spec) { ?>
+                    <option 
+                        value="<?= $i ?>" 
+                        <?= ($user['specialty'] == $i) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($spec) ?>
+                    </option>
+                    <?php } ?>
+                </select>
+            </div>
 
-        <div class="mb-3">
-            <label for="specialty" class="form-label">Especialidad</label>
-            <?php if (!empty($errors['specialty'])): ?>
-                <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['specialty']); ?></span>
-            <?php endif; ?>
-            <select 
-                class="form-select <?php echo !empty($errors['specialty']) ? 'is-invalid' : ''; ?>" 
-                id="specialty" 
-                name="specialty" 
-                required>
-                <option value="">Selecciona una especialidad</option>
-                <?php foreach ($specialties as $i => $spec): ?>
-                <option 
-                    value="<?= $i ?>" 
-                    <?= ($user['specialty'] == $i) ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($spec) ?>
-                </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
+            <div class="mb-3">
+                <label for="province" class="form-label">Provincia</label>
+                <?php if (!empty($errors['province'])) { ?>
+                    <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['province']); ?></span>
+                <?php } ?>
+                <select 
+                    class="form-select <?php echo !empty($errors['province']) ? 'is-invalid' : ''; ?>" 
+                    id="province" 
+                    name="province" 
+                    required>
+                    <option value="">Selecciona tu provincia</option>
+                    <?php foreach ($provinces as $i => $province) { ?>
+                    <option 
+                        value="<?= $i ?>" 
+                        <?= ($user['province'] == $i) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($province) ?>
+                    </option>
+                    <?php } ?>
+                </select>
+            </div>
 
-        <div class="mb-3">
-            <label for="province" class="form-label">Provincia</label>
-            <?php if (!empty($errors['province'])): ?>
-                <span class="text-danger small ms-2"><?php echo htmlspecialchars($errors['province']); ?></span>
-            <?php endif; ?>
-            <select 
-                class="form-select <?php echo !empty($errors['province']) ? 'is-invalid' : ''; ?>" 
-                id="province" 
-                name="province" 
-                required>
-                <option value="">Selecciona tu provincia</option>
-                <?php foreach ($provinces as $i => $province): ?>
-                <option 
-                    value="<?= $i ?>" 
-                    <?= ($user['province'] == $i) ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($province) ?>
-                </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                <a href="profile.php" class="btn btn-danger">Cancelar cambios</a>
+            </div>
+        </form>
+    <?php } else { ?>
+        <div class="row g-4">
+            <?php if (isset($_GET['success']) && $_GET['success'] == 1) { ?>
+                <div class="alert alert-success text-center" role="alert">
+                    Datos modificados correctamente
+                </div>
+            <?php } ?>
+            <div class="col-md-3">
+                <div class="border rounded p-3 bg-light">
+                    <h4 class="mb-3">Perfil</h4>
+                    <p><strong>Nombre de usuario:</strong><br><?= htmlspecialchars($user['username']) ?></p>
+                    <p><strong>Email:</strong><br><?= htmlspecialchars($user['email']) ?></p>
+                    <p><strong>Provincia:</strong> <?= htmlspecialchars($user['provinceLabel']) ?></p>
 
-        <div class="d-flex justify-content-between mt-4">
-            <button type="submit" class="btn btn-primary">Guardar cambios</button>
-            <a href="index.php" class="btn btn-outline-secondary">Ver mis Actividades</a>
+                    <?php if ($isOwnProfile) { ?>
+                        <div class="mt-4">
+                            <a href="profile.php?edit=1" class="btn btn-primary">Editar perfil</a>
+                        </div>
+                    <?php } ?>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="border rounded p-3 bg-white h-100">
+                    <h4 class="mb-3">Datos profesionales</h4>
+                    <p><strong>Nivel de experiencia:</strong> <?= htmlspecialchars($user['levelLabel']) ?></p>
+                    <p><strong>Especialidad:</strong> <?= htmlspecialchars($user['specialtyLabel']) ?></p>
+                    <hr>
+                    
+                    <h4 class="mb-3">Mis actividades</h4>
+                    <div class="row g-4">
+                        <?php foreach ($routesUser as $route) { ?>
+                            <div class="col-md-4">
+                                <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                                
+                                <div class="position-relative">
+                                    <img src="<?= BASE_URL ?>/uploads/photos/<?= htmlspecialchars($route['photos'][0] ?? 'default.png') ?>" 
+                                        class="card-img-top" 
+                                        alt="<?= htmlspecialchars($route['name']) ?>" 
+                                        style="height: 200px; object-fit: cover;">
+                                    <span class="position-absolute top-0 start-0 m-2 badge bg-primary fs-6">
+                                        <?= htmlspecialchars($route['difficultyLabel'] ?? 'Desconocida') ?>
+                                    </span>
+                                </div>
+
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold"><?= htmlspecialchars($route['name']) ?></h5>
+                                    <p class="card-text text-muted" style="height: 60px; overflow: hidden; text-overflow: ellipsis;">
+                                    <?= htmlspecialchars($route['description']) ?>
+                                    </p>
+                                    <a href="<?= BASE_URL ?>/routes/view.php?routeID=<?= $route['routeID'] ?>" 
+                                    class="btn btn-primary btn-sm">
+                                    Ver detalles
+                                    </a>
+                                </div>
+                                </div>
+                            </div>
+                        <?php } ?>
+                    </div>
+                </div>
+            </div>
         </div>
-    </form>
+    <?php } ?>
 </div>
 
 <?php
