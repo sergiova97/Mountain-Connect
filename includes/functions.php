@@ -43,10 +43,20 @@ function stringMatch(string $str1, string $str2): bool {
     return trim($str1) == trim($str2);
 }
 
+/**
+ * Get uploads directory
+ * 
+ * @return string uploads directory from project root
+ */
 function getUploadDir(): string {
     return BASE_URL . '/uploads/';
 }
 
+/**
+ * Get image url
+ * 
+ * @return string image url from project root
+ */
 function getUploadUrl(string $filename): string {
     return BASE_URL . '/uploads/' . $filename;
 }
