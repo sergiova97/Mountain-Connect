@@ -148,9 +148,6 @@ function validateEditProfile(array $entry, array $requiredFields, array $user): 
 function validateCreateRoute(array $entry, array $requiredFields): array {
     $requiredFields = $formFields['routeCreate'];
     $errors = validateForm($entry, $requiredFields);
-    
-    if (empty($errors)) {
-    }
 
     return $errors;
 }
