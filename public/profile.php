@@ -1,57 +1,16 @@
 <?php
 require_once __DIR__ . "/../includes/functions.php";
+require_once __DIR__ . "/../includes/forms.php";
 require_once __DIR__ . "/../includes/functionsUsers.php";
 require_once __DIR__ . "/../includes/functionsRoutes.php";
 include_once __DIR__ . "/../includes/header.php";
 $errors = [];
-
-$formFields = require __DIR__ . "/../config/formFields.php";
-$requiredFields = $formFields['editProfile'];
 
 $formOptions = require __DIR__ . "/../config/formOptions.php";
 $expLevels = $formOptions['register']['expLevels'];
 $specialties = $formOptions['register']['specialties'];
 $provinces = $formOptions['common']['provinces'];
 
-/**
- * Validates a user entry form and fills an array of error messages if validation fails.
- * 
- * Note: for security reasons, existing email is only checked if there are no other errors.
- * @param array $entry User input data
- * @param array $requiredFields Required form fields
- * @return array $errors Error messages. Empty if no empty field
- */
-function validateEntry(array $entry, array $requiredFields, array $user): array {
-
-    $errors = validateForm($entry, $requiredFields);
-
-    if (empty($errors)) {
-        $newUsername = $entry['username'];
-        $newEmail = $entry['email'];
-        $password = $entry['password'] ?? '';
-
-        if (!isValidEmail($newEmail)) {
-            $errors['email'] = "Formato de email incorrecto";
-        }
-
-        if ($password != '' && strlen($password) < 6) {
-            $errors['password'] = "La contraseña debe tener al menos 6 caracteres";
-        }
-
-        if (empty($errors) && $newUsername != $user['username'] && isset($_SESSION['users'][$newUsername])) {
-            $errors['username'] = "Ya existe una cuenta con ese nombre de usuario";
-        }
-
-        $users = $_SESSION['users'] ?? [];
-        $matches = array_filter($users, fn($u) => $u['email'] == $newEmail);
-        
-        if (empty($errors) && $newEmail != $user['email'] && !empty($matches)) {
-            $errors['email'] = "Ya existe una cuenta con ese email";
-        }
-    }
-
-    return $errors;
-}
 
 if (empty($_SESSION['user'])) {
     header('Location: index.php');
@@ -75,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $isEditMode) {
         die("Error de seguridad");
     }
 
-    $errors = validateEntry($_POST, $requiredFields, $user);
+    $errors = validateEditProfile($_POST, $requiredFields, $user);
 
     if (empty($errors)) {
         $newUser = [

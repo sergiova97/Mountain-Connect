@@ -1,44 +1,16 @@
 <?php
 require_once __DIR__ . "/../includes/functions.php";
+require_once __DIR__ . "/../includes/forms.php";
 require_once __DIR__ . "/../includes/auth_check.php";
 include_once __DIR__ . "/../includes/header.php";
 $errors = [];
-
-$formFields = require __DIR__ . "/../config/formFields.php";
-$requiredFields = $formFields['login'];
-
-/**
- * Validates a user entry form and fills an array of error messages if validation fails.
- * 
- * @param array $entry User input data
- * @param array $requiredFields Required form fields
- * @return array $errors Error messages. Empty if no empty field
- */
-function validateEntry(array $entry, array $requiredFields): array {
-
-    $errors = validateForm($entry, $requiredFields);
-
-    if (empty($errors)) {
-        $username = $entry['username'];
-        $password = $entry['password'];
-
-        $user = isValidUser($username, $password);
-        
-        if (!$user) {
-            $errors['username'] = "Usuario/Contraseña no válido";
-            $errors['password'] = "Usuario/Contraseña no válido";
-        }
-    }
-
-    return [$errors, $user];
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($_SESSION['token'], $_POST['token'] ?? '')) {
         die("Error de seguridad");
     }
 
-    [$errors, $user] = validateEntry($_POST, $requiredFields);
+    [$errors, $user] = validateLogin($_POST);
     
     if (empty($errors)) {
         $_SESSION['user'] = $user;

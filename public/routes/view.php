@@ -96,7 +96,7 @@ if ($route) {
             <div class="row g-3">
               <?php foreach ($route['photos'] as $photo): ?>
                 <div class="col-md-4 col-sm-6">
-                  <img src="<?= getUploadUrl('photos/' . $photo) ?>" 
+                  <img src="<?= BASE_URL ?>/uploads/photos/<?= htmlspecialchars($photo) ?>" 
                       alt="Foto de <?= htmlspecialchars($route['name']) ?>" 
                       class="img-fluid rounded-3 shadow-sm">
                 </div>

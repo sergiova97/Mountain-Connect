@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/../../includes/functions.php";
+require_once __DIR__ . "/../../includes/forms.php";
 require_once __DIR__ . "/../../includes/functionsRoutes.php";
 require_once __DIR__ . "/../../includes/auth_check.php";
 include_once __DIR__ . "/../../includes/header.php";
@@ -7,30 +8,9 @@ $errors = [];
 $photoWarnings = [];
 $photoUploads = [];
 
-$formFields = require __DIR__ . "/../../config/formFields.php";
-$requiredFields = $formFields['routeCreate'];
-
 $formOptions = require __DIR__ . "/../../config/formOptions.php";
 $difficulties = $formOptions['routes']['difficulty'];
 $provinces = $formOptions['common']['provinces'];
-
-/**
- * Validates a user entry form and fills an array of error messages if validation fails.
- * 
- * Note: for security reasons, existing email is only checked if there are no other errors.
- * @param array $entry User input data
- * @param array $requiredFields Required form fields
- * @return array $errors Error messages. Empty if no empty field
- */
-function validateEntry(array $entry, array $requiredFields): array {
-
-    $errors = validateForm($entry, $requiredFields);
-    
-    if (empty($errors)) {
-    }
-
-    return $errors;
-}
 
 if (empty($_SESSION['user'])) {
     header('Location: /../index.php');
@@ -44,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Error de seguridad");
     }
 
-    $errors = validateEntry($_POST, $requiredFields);
+    $errors = validateCreateRoute($_POST, $requiredFields);
     
     if (isset($_FILES['photos']) && !empty($_FILES['photos']['tmp_name'][0])) {
         $uploadDir = __DIR__ . '/../../uploads/photos/';

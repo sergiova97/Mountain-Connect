@@ -1,61 +1,13 @@
 <?php
 require_once __DIR__ . "/../includes/functions.php";
+require_once __DIR__ . "/../includes/forms.php";
 include_once __DIR__ . "/../includes/header.php";
 $errors = [];
-
-$formFields = require __DIR__ . "/../config/formFields.php";
-$requiredFields = $formFields['register'];
 
 $formOptions = require __DIR__ . "/../config/formOptions.php";
 $expLevels = $formOptions['register']['expLevels'];
 $specialties = $formOptions['register']['specialties'];
 $provinces = $formOptions['common']['provinces'];
-
-/**
- * Validates a user entry form and fills an array of error messages if validation fails.
- * 
- * Note: for security reasons, existing email is only checked if there are no other errors.
- * @param array $entry User input data
- * @param array $requiredFields Required form fields
- * @return array $errors Error messages. Empty if no empty field
- */
-function validateEntry(array $entry, array $requiredFields): array {
-
-    $errors = validateForm($entry, $requiredFields);
-
-    if (empty($errors)) {
-        $username = $entry['username'];
-        $email = $entry['email'];
-        $password = $entry['password'];
-        $confirmPassword = $entry['confirmPassword'];
-
-        if (!isValidEmail($email)) {
-            $errors['email'] = "Formato de email incorrecto";
-        }
-
-        if (strlen($password) < 6) {
-            $errors['password'] = "La contraseña debe tener al menos 6 caracteres";
-        }
-
-        if (!stringMatch($password, $confirmPassword)) {
-            $errors['password'] = "Las contraseñas no coinciden";
-            $errors['confirmPassword'] = "Las contraseñas no coinciden";
-        }
-
-        if (empty($errors) && isset($_SESSION['users'][$username])) {
-            $errors['username'] = "Ya existe una cuenta con ese nombre de usuario";
-        }
-
-        $users = $_SESSION['users'] ?? [];
-        $matches = array_filter($users, fn($u) => $u['email'] == $email);
-        
-        if (empty($errors) && !empty($matches)) {
-            $errors['email'] = "Ya existe una cuenta con ese email";
-        }
-    }
-
-    return $errors;
-}
 
 if (!empty($_SESSION['user'])) {
     header('Location: index.php');
@@ -67,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Error de seguridad");
     }
 
-    $errors = validateEntry($_POST, $requiredFields);
+    $errors = validateRegister($_POST);
 
     if (empty($errors)) {
         $user = [
@@ -75,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'username'   => $_POST['username'],
             'email'      => $_POST['email'],
             'password'   => password_hash($_POST['password'], PASSWORD_DEFAULT),
-            'passwordNoHash' => $_POST['password'], //TODO: delete
             'level'      => $_POST['level'],
             'specialty'  => $_POST['specialty'],
             'province'   => $_POST['province'],

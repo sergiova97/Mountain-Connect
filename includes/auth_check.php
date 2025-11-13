@@ -20,11 +20,11 @@ function isValidUser(string $username, string $password): ?array {
     }
     $isValid = $user && password_verify($password, $user['password']);
     
-    $userData = [
+    $userData = $isValid ? [
         'userID' => $user['userID'],
         'username' => $user['username']
-    ];
+    ] : null;
     
-    return $isValid ? $userData : null;
+    return $userData;
 }
 ?>
