@@ -1,4 +1,10 @@
 <?php
+/**
+ * Save route in session
+ * 
+ * @param array $route Route data to save
+ * @return int generated routeID
+ */
 function saveRoute(array $route): int {
     $routeID = count($_SESSION['routes']);
     $route['routeID'] = $routeID;
@@ -45,6 +51,16 @@ function getAllRoutesData(): ?array {
     }
 
     return $routesData;
+}
+
+function getRoutesByUserID(int $userID): ?array {
+    $routes = getAllRoutesData();
+
+    if ($routes) {
+        $routes = array_filter($routes, fn($r) => $r['userID'] == $userID);
+    }
+
+    return $routes;
 }
 
 function deleteRouteByID(int $id): void {

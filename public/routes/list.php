@@ -4,7 +4,7 @@ include_once __DIR__ . "/../../includes/header.php";
 
 $user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 $userRoutes = isset($_GET['userID']) ? $_GET['userID'] : null;
-$ownRoutes = $userRoutes == $user['userID'];
+$ownRoutes = $userRoutes === $user['userID'];
 
 if ($ownRoutes) {
   $routes = getRoutesByUserID($userRoutes);
@@ -37,7 +37,7 @@ if ($ownRoutes) {
         <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
           
           <div class="position-relative">
-            <img src="<?= BASE_URL ?>/uploads/photos/<?= htmlspecialchars($route['photos'][0] ?? 'default.png') ?>" 
+            <img src="<?= BASE_URL ?>/<?= isset($route['photos'][0]) ? 'uploads/photos/' . htmlspecialchars($route['photos'][0]) : 'assets/images/default.png' ?>" 
                  class="card-img-top" 
                  alt="<?= htmlspecialchars($route['name']) ?>" 
                  style="height: 200px; object-fit: cover;">
