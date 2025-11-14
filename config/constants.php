@@ -14,4 +14,8 @@ if (!defined('BASE_URL')) {
     }
     define('BASE_URL', $baseUrl);
 }
+
+if (!defined('MAX_FILE_SIZE_MB')) {
+    define('MAX_FILE_SIZE_MB', 2);
+}
 ?>

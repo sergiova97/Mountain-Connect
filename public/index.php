@@ -15,9 +15,9 @@ $totalClimbs = isset($_SESSION['climbs']) ? count($_SESSION['climbs']) : 0;
                     <i class="fa-solid fa-route fa-3x text-primary mb-3"></i>
                     <h5 class="card-title">Rutas</h5>
                     <p class="card-text">Explora las mejores rutas de montaña compartidas por la comunidad.</p>
-                    <a href="/routes/list.php" class="btn btn-outline-primary">Ver Rutas</a>
+                    <a href="<?= BASE_URL ?>/routes/list.php" class="btn btn-outline-primary">Ver Rutas</a>
                     <?php if (isset($_SESSION['user'])): ?>
-                        <a href="/routes/create.php" class="btn btn-primary ms-2">Crear nueva</a>
+                        <a href="<?= BASE_URL ?>/routes/create.php" class="btn btn-primary ms-2">Crear nueva</a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -29,9 +29,9 @@ $totalClimbs = isset($_SESSION['climbs']) ? count($_SESSION['climbs']) : 0;
                     <i class="fa-solid fa-person-hiking fa-3x text-success mb-3"></i>
                     <h5 class="card-title">Vías Ferratas</h5>
                     <p class="card-text">Aventúrate por las vías ferratas más impresionantes del país.</p>
-                    <a href="/ferratas/list.php" class="btn btn-outline-success">Ver Vías</a>
+                    <a href="#" class="btn btn-outline-success">Ver Vías</a>
                     <?php if (isset($_SESSION['user'])): ?>
-                        <a href="/ferratas/create.php" class="btn btn-success ms-2">Crear nueva</a>
+                        <a href="#" class="btn btn-success ms-2">Crear nueva</a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -43,9 +43,9 @@ $totalClimbs = isset($_SESSION['climbs']) ? count($_SESSION['climbs']) : 0;
                     <i class="fa-solid fa-mountain fa-3x text-danger mb-3"></i>
                     <h5 class="card-title">Escalada</h5>
                     <p class="card-text">Descubre y comparte zonas y rutas de escalada.</p>
-                    <a href="/climbing/list.php" class="btn btn-outline-danger">Ver Escaladas</a>
+                    <a href="#" class="btn btn-outline-danger">Ver Escaladas</a>
                     <?php if (isset($_SESSION['user'])): ?>
-                        <a href="/climbing/create.php" class="btn btn-danger ms-2">Crear nueva</a>
+                        <a href="#" class="btn btn-danger ms-2">Crear nueva</a>
                     <?php endif; ?>
                 </div>
             </div>

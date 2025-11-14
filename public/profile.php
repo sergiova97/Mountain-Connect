@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $isEditMode) {
         die("Error de seguridad");
     }
 
-    $errors = validateEditProfile($_POST, $requiredFields, $user);
+    $errors = validateEditProfile($_POST, $user);
 
     if (empty($errors)) {
         $newUser = [
@@ -207,7 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $isEditMode) {
                                 <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
                                 
                                 <div class="position-relative">
-                                    <img src="<?= BASE_URL ?>/uploads/photos/<?= htmlspecialchars($route['photos'][0] ?? 'default.png') ?>" 
+                                    <img src="<?= BASE_URL ?>/<?= isset($route['photos'][0]) ? '../uploads/photos/' . htmlspecialchars($route['photos'][0]) : '../assets/images/default.png' ?>" 
                                         class="card-img-top" 
                                         alt="<?= htmlspecialchars($route['name']) ?>" 
                                         style="height: 200px; object-fit: cover;">
@@ -219,11 +219,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $isEditMode) {
                                 <div class="card-body">
                                     <h5 class="card-title fw-bold"><?= htmlspecialchars($route['name']) ?></h5>
                                     <p class="card-text text-muted" style="height: 60px; overflow: hidden; text-overflow: ellipsis;">
-                                    <?= htmlspecialchars($route['description']) ?>
+                                        <?= htmlspecialchars($route['description']) ?>
                                     </p>
                                     <a href="<?= BASE_URL ?>/routes/view.php?routeID=<?= $route['routeID'] ?>" 
-                                    class="btn btn-primary btn-sm">
-                                    Ver detalles
+                                        class="btn btn-primary btn-sm">
+                                        Ver detalles
                                     </a>
                                 </div>
                                 </div>

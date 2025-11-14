@@ -14,15 +14,15 @@ $user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 
       <div class="d-flex align-items-center">
         <?php if (!empty($_SESSION['user'])) { ?>
-          <a href="/profile.php" class="me-3 text-decoration-none text-dark fw-medium">
+          <a href="<?= BASE_URL ?>/profile.php" class="me-3 text-decoration-none text-dark fw-medium">
             <i class="fa-solid fa-user me-1"></i>
             <?= htmlspecialchars($_SESSION['user']['username']) ?>
           </a>
-          <a href="/logout.php" class="btn btn-outline-danger btn-sm">
+          <a href="<?= BASE_URL ?>/logout.php" class="btn btn-outline-danger btn-sm">
             <i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar sesión
           </a>
         <?php } else { ?>
-          <a href="/login.php" class="btn btn-outline-secondary btn-sm">
+          <a href="<?= BASE_URL ?>/login.php" class="btn btn-outline-secondary btn-sm">
             <i class="fa-solid fa-user-lock me-1"></i> Acceso de usuarios
           </a>
         <?php } ?>
@@ -47,28 +47,28 @@ $user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
           <?php } ?>
 
           <li class="nav-item">
-            <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/ferratas.php">
+            <a class="nav-link text-dark fw-medium d-flex align-items-center" href="#">
               <i class="fa-solid fa-person-hiking me-2 text-success"></i> Vías Ferratas
             </a>
           </li>
 
           <?php if ($user) { ?>
             <li class="nav-item">
-              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/ferratas/list.php?userID=<?= $user['userID'] ?>">
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="#">
                 <i class="fa-solid fa-user me-2 text-success"></i> Mis Ferratas
               </a>
             </li>
           <?php } ?>
           
           <li class="nav-item">
-            <a class="nav-link text-dark fw-medium d-flex align-items-center" href="/escalada.php">
+            <a class="nav-link text-dark fw-medium d-flex align-items-center" href="#">
               <i class="fa-solid fa-mountain me-2 text-danger"></i> Escalada
             </a>
           </li>
 
           <?php if ($user) { ?>
             <li class="nav-item">
-              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="<?= BASE_URL ?>/climbings/list.php?userID=<?= $user['userID'] ?>">
+              <a class="nav-link text-dark fw-medium d-flex align-items-center" href="#">
                 <i class="fa-solid fa-user me-2 text-danger"></i> Mis Escaladas
               </a>
             </li>

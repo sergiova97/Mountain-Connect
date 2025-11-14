@@ -1,8 +1,6 @@
 <?php
 require_once __DIR__ . "/../includes/functions.php";
 
-$formFields = require __DIR__ . "/../config/formFields.php";
-
 /**
  * Validates if required fields are not empty
  * 
@@ -34,6 +32,7 @@ function validateForm(array $entry, array $fields): array {
  * @return array $errors Error messages. Empty if no empty field
  */
 function validateRegister(array $entry): array {
+    $formFields = require __DIR__ . "/../config/formFields.php";
     $requiredFields = $formFields['register'];
     $errors = validateForm($entry, $requiredFields);
 
@@ -78,6 +77,7 @@ function validateRegister(array $entry): array {
  * @return array $errors Error messages. Empty if no empty field
  */
 function validateLogin(array $entry): array {
+    $formFields = require __DIR__ . "/../config/formFields.php";
     $requiredFields = $formFields['login'];
     $errors = validateForm($entry, $requiredFields);
 
@@ -105,7 +105,8 @@ function validateLogin(array $entry): array {
  * @param array $user User data before update
  * @return array $errors Error messages. Empty if no empty field
  */
-function validateEditProfile(array $entry, array $requiredFields, array $user): array {
+function validateEditProfile(array $entry, array $user): array {
+    $formFields = require __DIR__ . "/../config/formFields.php";
     $requiredFields = $formFields['editProfile'];
     $errors = validateForm($entry, $requiredFields);
 
@@ -145,7 +146,8 @@ function validateEditProfile(array $entry, array $requiredFields, array $user): 
  * @param array $requiredFields Required form fields
  * @return array $errors Error messages. Empty if no empty field
  */
-function validateCreateRoute(array $entry, array $requiredFields): array {
+function validateCreateRoute(array $entry): array {
+    $formFields = require __DIR__ . "/../config/formFields.php";
     $requiredFields = $formFields['routeCreate'];
     $errors = validateForm($entry, $requiredFields);
 

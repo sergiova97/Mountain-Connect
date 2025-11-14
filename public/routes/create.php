@@ -24,10 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Error de seguridad");
     }
 
-    $errors = validateCreateRoute($_POST, $requiredFields);
+    $errors = validateCreateRoute($_POST);
     
     if (isset($_FILES['photos']) && !empty($_FILES['photos']['tmp_name'][0])) {
         $uploadDir = __DIR__ . '/../../uploads/photos/';
+        
         foreach ($_FILES['photos']['tmp_name'] as $index => $tmpPath) {
             if ($_FILES['photos']['error'][$index] === UPLOAD_ERR_OK && is_uploaded_file($tmpPath)) {
                 $originalName = $_FILES['photos']['name'][$index];
@@ -42,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $photoWarnings[$originalName] = "El archivo '{$originalName}' no tiene un formato válido. Solo se permiten JPG, JPEG o PNG.";
                 }
 
-                $maxFileSize = 2 * 1024 * 1024; // 2 MB en bytes. TODO: pasarlo a config.php
+                $maxFileSize = MAX_FILE_SIZE_MB * 1024 * 1024; // 2 MB en bytes. TODO: pasarlo a config.php
                 if ($_FILES['photos']['size'][$index] > $maxFileSize) {
                     $photoWarnings[$originalName] = "El archivo '{$originalName}' supera el tamaño máximo permitido (2 MB).";
                 }

@@ -12,7 +12,7 @@ if ($route) {
   <div class="container my-5">
     <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
       <div class="card-img-top position-relative">
-        <img src="<?= BASE_URL ?>/<?= isset($route['photos'][0]) ? 'uploads/photos/' . htmlspecialchars($route['photos'][0]) : 'assets/images/default.png' ?>" 
+        <img src="<?= BASE_URL ?>/../<?= isset($route['photos'][0]) ? 'uploads/photos/' . htmlspecialchars($route['photos'][0]) : 'assets/images/default.png' ?>" 
             alt="<?= htmlspecialchars($route['name']) ?>" 
             class="img-fluid w-100" 
             style="object-fit: cover; max-height: 400px;">
@@ -96,7 +96,7 @@ if ($route) {
             <div class="row g-3">
               <?php foreach ($route['photos'] as $photo): ?>
                 <div class="col-md-4 col-sm-6">
-                  <img src="<?= BASE_URL ?>/uploads/photos/<?= htmlspecialchars($photo) ?>" 
+                  <img src="<?= BASE_URL ?>/../uploads/photos/<?= htmlspecialchars($photo) ?>" 
                       alt="Foto de <?= htmlspecialchars($route['name']) ?>" 
                       class="img-fluid rounded-3 shadow-sm">
                 </div>
