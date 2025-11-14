@@ -32,6 +32,38 @@ sass --watch scss/styles.scss:assets/css/styles.css --load-path=node_modules
 
 ---
 
+## 💻 Trabajo realizado en:
+- Servidor Apache alojado en una máquina virtual Lubuntu con la siguiente configuración:
+```bash
+<VirtualHost *:80>
+    ServerName mountain-connect.local
+
+    DocumentRoot /var/www/html/mountain-connect/public
+    Alias /assets /var/www/html/mountain-connect/assets
+    Alias /mountain-connect/assets /var/www/html/mountain-connect/assets
+    Alias /uploads /var/www/html/mountain-connect/uploads
+    Alias /mountain-connect/uploads /var/www/html/mountain-connect/uploads
+
+    <Directory /var/www/html/mountain-connect/public>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    <Directory /var/www/html/mountain-connect/assets>
+        Require all granted
+    </Directory>
+
+    <Directory /var/www/html/mountain-connect/uploads>
+        Require all granted
+    </Directory>
+    ErrorLog ${APACHE_LOG_DIR}/mountain-connect_error.log
+    CustomLog ${APACHE_LOG_DIR}/mountain-connect_access.log combined
+</VirtualHost>
+```
+
+---
+
 ## 🧠 Tecnologías utilizadas
 - PHP 8+
 - Bootstrap 5 (via npm)
