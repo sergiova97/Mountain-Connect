@@ -32,7 +32,11 @@ sass --watch scss/styles.scss:assets/css/styles.css --load-path=node_modules
 
 ---
 
-## 💻 Trabajo realizado en:
+## 🧠 Tecnologías utilizadas
+- PHP 8+
+- Bootstrap 5 (via npm)
+- SASS (SCSS)
+- Node.js + npm
 - Servidor Apache alojado en una máquina virtual Lubuntu con la siguiente configuración:
 ```bash
 <VirtualHost *:80>
@@ -61,14 +65,6 @@ sass --watch scss/styles.scss:assets/css/styles.css --load-path=node_modules
     CustomLog ${APACHE_LOG_DIR}/mountain-connect_access.log combined
 </VirtualHost>
 ```
-
----
-
-## 🧠 Tecnologías utilizadas
-- PHP 8+
-- Bootstrap 5 (via npm)
-- SASS (SCSS)
-- Node.js + npm
 
 ---
 ## 🔒 Seguridad
